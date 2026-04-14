@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — ShopWave</title>
+  <meta name="description" content="Complete your ShopWave order securely.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+<div id="toastContainer"></div>
+<button id="scrollTopBtn" title="Back to top">↑</button>
+
+<!-- ─── Minimal Navbar  -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button id="hamburger" aria-label="Open menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <a href="index.html" class="nav-logo">Shop<span>Wave</span></a>
+    <div class="nav-search">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div id="searchSuggestions"></div>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" class="nav-icon-btn" title="Toggle theme">☀️</button>
+      <a href="cart.html" class="nav-icon-btn" title="Cart">🛒<span class="cart-badge">0</span></a>
+      <div class="auth-dropdown-wrap">
+        <button id="authBtn">Sign In</button>
+        <div id="authDropdown">
+          <a class="auth-dropdown-item" href="index.html">🏠 Home</a>
+          <a class="auth-dropdown-item" href="cart.html">🛒 Cart</a>
+          <div class="auth-dropdown-divider"></div>
+          <a class="auth-dropdown-item" id="logoutBtn" href="#">🚪 Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="navOverlay"></div>
+<div id="mobileNav">
+  <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="shop.html" class="mobile-nav-link">🛍️ Shop All</a>
+  <a href="cart.html" class="mobile-nav-link">🛒 Cart</a>
+</div>
+
+<!-- ─── Checkout Breadcrumb  -->
+<div class="checkout-progress-bar">
+  <div class="container">
+    <div class="checkout-steps">
+      <div class="checkout-step done">
+        <span class="step-icon">✓</span>
+        <span class="step-label">Cart</span>
+      </div>
+      <div class="checkout-step-line done"></div>
+      <div class="checkout-step active" id="stepShipping">
+        <span class="step-icon">2</span>
+        <span class="step-label">Shipping</span>
+      </div>
+      <div class="checkout-step-line" id="linePayment"></div>
+      <div class="checkout-step" id="stepPayment">
+        <span class="step-icon">3</span>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="checkout-step-line" id="lineConfirm"></div>
+      <div class="checkout-step" id="stepConfirm">
+        <span class="step-icon">4</span>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Main Content  -->
+<main>
+  <div class="container">
+    <div class="checkout-layout">
+
+      <!-- LEFT: Form panels -->
+      <div class="checkout-forms">
+
+        <!-- Step 1: Shipping Information -->
+        <div class="checkout-panel" id="panelShipping">
+          <div class="checkout-panel-header">
+            <span class="panel-number">1</span>
+            <h2>Shipping Information</h2>
+          </div>
+          <div class="checkout-panel-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First name *</label>
+                <input type="text" id="firstName" class="form-input" placeholder="Jane" autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last name *</label>
+                <input type="text" id="lastName" class="form-input" placeholder="Smith" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shippingEmail">Email address *</label>
+              <input type="email" id="shippingEmail" class="form-input" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shippingPhone">Phone number</label>
+              <input type="tel" id="shippingPhone" class="form-input" placeholder="+1 (555) 000-0000" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shippingAddress">Street address *</label>
+              <input type="text" id="shippingAddress" class="form-input" placeholder="123 Main Street, Apt 4B" autocomplete="street-address">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="shippingCity">City *</label>
+                <input type="text" id="shippingCity" class="form-input" placeholder="New York" autocomplete="address-level2">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="shippingState">State / Province</label>
+                <input type="text" id="shippingState" class="form-input" placeholder="NY" autocomplete="address-level1">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="shippingZip">ZIP / Postal code *</label>
+                <input type="text" id="shippingZip" class="form-input" placeholder="10001" autocomplete="postal-code">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="shippingCountry">Country *</label>
+                <select id="shippingCountry" class="form-input filter-select" autocomplete="country">
+                  <option value="US">United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                  <option value="DE">Germany</option>
+                  <option value="FR">France</option>
+                  <option value="NG">Nigeria</option>
+                  <option value="GH">Ghana</option>
+                  <option value="ZA">South Africa</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Shipping method -->
+            <div class="form-group" style="margin-top: 0.5rem;">
+              <label class="form-label">Shipping Method</label>
+              <div class="shipping-options">
+                <label class="shipping-option">
+                  <input type="radio" name="shippingMethod" value="standard" checked>
+                  <div class="shipping-option-body">
+                    <span class="shipping-option-name">Standard Shipping</span>
+                    <span class="shipping-option-eta">5–7 business days</span>
+                  </div>
+                  <span class="shipping-option-price" id="priceStandard">FREE</span>
+                </label>
+                <label class="shipping-option">
+                  <input type="radio" name="shippingMethod" value="express">
+                  <div class="shipping-option-body">
+                    <span class="shipping-option-name">Express Shipping</span>
+                    <span class="shipping-option-eta">2–3 business days</span>
+                  </div>
+                  <span class="shipping-option-price">$9.99</span>
+                </label>
+                <label class="shipping-option">
+                  <input type="radio" name="shippingMethod" value="overnight">
+                  <div class="shipping-option-body">
+                    <span class="shipping-option-name">Overnight Delivery</span>
+                    <span class="shipping-option-eta">Next business day</span>
+                  </div>
+                  <span class="shipping-option-price">$24.99</span>
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="goToPayment()">
+              Continue to Payment →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Payment Information -->
+        <div class="checkout-panel" id="panelPayment" style="display:none;">
+          <div class="checkout-panel-header">
+            <span class="panel-number">2</span>
+            <h2>Payment Details</h2>
+          </div>
+          <div class="checkout-panel-body">
+
+            <!-- Payment method selector -->
+            <div class="payment-methods">
+              <button class="payment-method-btn active" onclick="selectPaymentMethod('card', this)">
+                💳 Credit / Debit Card
+              </button>
+              <button class="payment-method-btn" onclick="selectPaymentMethod('paypal', this)">
+                🅿️ PayPal
+              </button>
+              <button class="payment-method-btn" onclick="selectPaymentMethod('apple', this)">
+                🍎 Apple Pay
+              </button>
+            </div>
+
+            <!-- Card form -->
+            <div id="cardForm">
+              <div class="card-preview" id="cardPreview">
+                <div class="card-preview-inner">
+                  <div class="card-chip">💳</div>
+                  <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+                  <div class="card-meta">
+                    <div>
+                      <div class="card-label">Card Holder</div>
+                      <div class="card-holder-display" id="cardHolderDisplay">YOUR NAME</div>
+                    </div>
+                    <div>
+                      <div class="card-label">Expires</div>
+                      <div class="card-expire-display" id="cardExpireDisplay">MM/YY</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cardNumber">Card number *</label>
+                <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cardName">Name on card *</label>
+                <input type="text" id="cardName" class="form-input" placeholder="Jane Smith" autocomplete="cc-name">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cardExpiry">Expiry date *</label>
+                  <input type="text" id="cardExpiry" class="form-input" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cardCVV">CVV *</label>
+                  <input type="text" id="cardCVV" class="form-input" placeholder="123" maxlength="4" autocomplete="cc-csc">
+                </div>
+              </div>
+            </div>
+
+            <!-- PayPal placeholder -->
+            <div id="paypalForm" style="display:none; text-align:center; padding: 2rem 0;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">🅿️</div>
+              <p>You'll be redirected to PayPal to complete your payment securely.</p>
+            </div>
+
+            <!-- Apple Pay placeholder -->
+            <div id="applePayForm" style="display:none; text-align:center; padding: 2rem 0;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">🍎</div>
+              <p>Use Apple Pay to complete your purchase instantly.</p>
+            </div>
+
+            <!-- Coupon code -->
+            <div class="coupon-section">
+              <p class="form-label">Promo / Coupon Code</p>
+              <div class="coupon-input-row">
+                <input type="text" id="couponCode" class="form-input" placeholder="Enter promo code" style="flex:1;">
+                <button class="btn" style="background:var(--bg-muted); color:var(--text);" onclick="applyCoupon()">Apply</button>
+              </div>
+              <div id="couponMsg" style="font-size:0.82rem; margin-top:0.3rem;"></div>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; margin-top: 1rem;">
+              <button class="btn" style="background:var(--bg-muted); color:var(--text); flex:0 0 auto;" onclick="goToShipping()">← Back</button>
+              <button class="btn btn-primary" style="flex:1;" onclick="goToConfirm()">Review Order →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Order Confirmation -->
+        <div class="checkout-panel" id="panelConfirm" style="display:none;">
+          <div class="checkout-panel-header">
+            <span class="panel-number">3</span>
+            <h2>Review & Place Order</h2>
+          </div>
+          <div class="checkout-panel-body">
+            <div id="confirmOrderItems">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="confirm-info-grid">
+              <div class="confirm-info-block">
+                <h4>Shipping to</h4>
+                <p id="confirmShippingAddr">—</p>
+              </div>
+              <div class="confirm-info-block">
+                <h4>Payment</h4>
+                <p id="confirmPaymentInfo">—</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="orderNotes">Order notes (optional)</label>
+              <textarea id="orderNotes" class="form-input" rows="2" placeholder="Special instructions for your order…" style="resize:vertical;"></textarea>
+            </div>
+
+            <label class="remember-label" style="margin-bottom:1rem; display:flex; gap:0.5rem; align-items:flex-start;">
+              <input type="checkbox" id="agreeOrder" style="margin-top:3px;">
+              <span style="font-size:0.88rem; color:var(--text-muted);">I agree to the <a href="#" style="color:var(--accent);">Terms of Service</a> and confirm my order details are correct.</span>
+            </label>
+
+            <div style="display:flex; gap:0.75rem;">
+              <button class="btn" style="background:var(--bg-muted); color:var(--text); flex:0 0 auto;" onclick="goToPayment()">← Back</button>
+              <button class="btn btn-primary" style="flex:1; font-size:1.05rem;" id="placeOrderBtn" onclick="placeOrder()">
+                🔒 Place Order
+              </button>
+            </div>
+
+            <div class="secure-badge">
+              <span>🔒 256-bit SSL encryption · Your data is safe</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Success -->
+        <div class="checkout-panel" id="panelSuccess" style="display:none;">
+          <div class="checkout-panel-body" style="text-align:center; padding: 3rem 1.5rem;">
+            <div style="font-size:4rem; margin-bottom:1rem;">🎉</div>
+            <h2 style="font-family: var(--font-display); font-size:1.8rem; margin-bottom:0.75rem;">Order Placed!</h2>
+            <p style="color:var(--text-muted); margin-bottom:0.5rem;">Thank you for your purchase.</p>
+            <p id="successOrderId" style="font-weight:600; font-size:1.1rem; color:var(--accent); margin-bottom:2rem;"></p>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:2rem;">A confirmation email has been sent to your registered email address. Your items will arrive within 5–7 business days.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
+              <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+              <a href="shop.html" class="btn" style="background:var(--bg-muted); color:var(--text);">Explore More</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <aside class="cart-summary-card" id="checkoutSummary">
+        <h3 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom: 1px solid var(--border);">
+          Order Summary
+        </h3>
+        <div id="checkoutOrderItems" style="margin-bottom:1rem; max-height:320px; overflow-y:auto;">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="cart-totals">
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span id="coSubtotal">$0.00</span>
+          </div>
+          <div class="cart-total-row">
+            <span>Shipping</span>
+            <span id="coShipping">$0.00</span>
+          </div>
+          <div class="cart-total-row" id="coDiscountRow" style="display:none; color:var(--green);">
+            <span>Discount</span>
+            <span id="coDiscount">-$0.00</span>
+          </div>
+          <div class="cart-total-row">
+            <span>Tax (8%)</span>
+            <span id="coTax">$0.00</span>
+          </div>
+          <div class="cart-total-row cart-total-final">
+            <span>Total</span>
+            <span id="coTotal">$0.00</span>
+          </div>
+        </div>
+        <div class="trust-badges" style="margin-top:1.5rem;">
+          <div class="trust-badge-item">🔒 Secure Checkout</div>
+          <div class="trust-badge-item">🚚 Fast Delivery</div>
+          <div class="trust-badge-item">↩️ 30-Day Returns</div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- ─── Footer  -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content: center;">
+      <span>© 2025 ShopWave. All rights reserved. · <a href="#" style="color:var(--accent);">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products-details.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/checkout-page.js"></script>
+</body>
+</html>

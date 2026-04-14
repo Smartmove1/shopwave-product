@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — ShopWave</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+<div id="toastContainer"></div>
+<button id="scrollTopBtn" title="Back to top">↑</button>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <button id="hamburger" aria-label="Open menu"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></button>
+    <a href="index.html" class="nav-logo">Shop<span>Wave</span></a>
+    <div class="nav-search">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div id="searchSuggestions"></div>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" class="nav-icon-btn">☀️</button>
+      <a href="cart.html" class="nav-icon-btn">🛒<span class="cart-badge">0</span></a>
+      <div class="auth-dropdown-wrap">
+        <button id="authBtn">Sign In</button>
+        <div id="authDropdown">
+          <a class="auth-dropdown-item" href="index.html">🏠 Home</a>
+          <a class="auth-dropdown-item" href="shop.html">🛍️ Shop</a>
+          <a class="auth-dropdown-item" href="cart.html">🛒 Cart</a>
+          <div class="auth-dropdown-divider"></div>
+          <a class="auth-dropdown-item" id="logoutBtn" href="#">🚪 Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="navOverlay"></div>
+<div id="mobileNav">
+  <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="shop.html" class="mobile-nav-link">🛍️ Shop All</a>
+  <a href="cart.html" class="mobile-nav-link">🛒 Cart</a>
+  <a href="login.html" class="mobile-nav-link">👤 Account</a>
+</div>
+
+<div class="info-strip">🚚 Free delivery on orders over $35</div>
+
+<!-- Breadcrumb -->
+<div class="container" style="padding-top:1rem;">
+  <nav style="font-size:0.85rem; color:var(--text-muted);">
+    <a href="index.html" style="color:var(--accent);">Home</a> ›
+    <a href="shop.html" style="color:var(--accent);">Shop</a> ›
+    <span>Product Details</span>
+  </nav>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- Product Detail Section -->
+    <section class="section">
+      <div id="productDetails">
+        <!-- Loading state -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;" id="pdLoadingState">
+          <div>
+            <div class="skeleton skeleton-img" style="aspect-ratio:1/1; border-radius:var(--radius-md); margin-bottom:.75rem;"></div>
+            <div style="display:flex; gap:.5rem;">
+              <div class="skeleton" style="width:70px; height:70px; border-radius:var(--radius-sm);"></div>
+              <div class="skeleton" style="width:70px; height:70px; border-radius:var(--radius-sm);"></div>
+              <div class="skeleton" style="width:70px; height:70px; border-radius:var(--radius-sm);"></div>
+            </div>
+          </div>
+          <div>
+            <div class="skeleton skeleton-text short" style="height:16px; margin:0 0 .5rem;"></div>
+            <div class="skeleton skeleton-text" style="height:32px; margin:0 0 1rem;"></div>
+            <div class="skeleton skeleton-text medium" style="height:14px; margin:0 0 .5rem;"></div>
+            <div class="skeleton skeleton-text short" style="height:40px; margin:0 0 1rem;"></div>
+            <div class="skeleton skeleton-text" style="height:80px; margin:0 0 1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+      <h2 class="section-title">Customer Reviews</h2>
+      <div id="reviewsContainer" class="reviews-grid">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Related Products</h2>
+        <a href="shop.html" class="see-all-link">See all →</a>
+      </div>
+      <div id="relatedProducts">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;">
+      <span>© 2025 ShopWave. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products-details.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Hide skeleton once product renders
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const skeleton = document.getElementById('pdLoadingState');
+      if (skeleton && document.getElementById('productDetails').children.length > 1) {
+        skeleton.remove();
+      }
+    }, 800);
+  });
+</script>
+</body>
+</html>

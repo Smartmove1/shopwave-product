@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — ShopWave</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+<div id="toastContainer"></div>
+<button id="scrollTopBtn" title="Back to top">↑</button>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <button id="hamburger" aria-label="Open menu"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></button>
+    <a href="index.html" class="nav-logo">Shop<span>Wave</span></a>
+    <div class="nav-search">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div id="searchSuggestions"></div>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" class="nav-icon-btn">☀️</button>
+      <a href="cart.html" class="nav-icon-btn">🛒<span class="cart-badge">0</span></a>
+      <div class="auth-dropdown-wrap">
+        <button id="authBtn">Sign In</button>
+        <div id="authDropdown">
+          <a class="auth-dropdown-item" href="index.html">🏠 Home</a>
+          <a class="auth-dropdown-item" href="shop.html">🛍️ Shop</a>
+          <div class="auth-dropdown-divider"></div>
+          <a class="auth-dropdown-item" id="logoutBtn" href="#">🚪 Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="navOverlay"></div>
+<div id="mobileNav">
+  <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="shop.html" class="mobile-nav-link">🛍️ Shop All</a>
+  <a href="login.html" class="mobile-nav-link">👤 Account</a>
+</div>
+
+<div class="info-strip">🚚 Free delivery on orders over $35 · 30-day returns</div>
+
+<main>
+  <div class="container">
+    <div class="page-hero">
+      <h1>🛒 Your Shopping Cart</h1>
+      <p id="cartItemCount"></p>
+    </div>
+
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div id="cartItemsContainer">
+        <!-- Rendered by cart.js -->
+      </div>
+
+      <!-- Cart Summary -->
+      <div id="cartSummary">
+        <div class="cart-summary-card">
+          <h3 class="cart-summary-title">Order Summary</h3>
+          <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">$0.00</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Shipping</span>
+            <span id="summaryShipping">—</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Tax (8%)</span>
+            <span id="summaryTax">$0.00</span>
+          </div>
+          <div class="cart-summary-row total">
+            <span><strong>Total</strong></span>
+            <span id="summaryTotal"><strong>$0.00</strong></span>
+          </div>
+          <button id="proceedCheckoutBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:1.25rem;">
+            Proceed to Checkout →
+          </button>
+          <a href="shop.html" class="btn btn-ghost btn-lg" style="width:100%; margin-top:0.5rem; text-align:center; display:block;">
+            Continue Shopping
+          </a>
+          <div style="margin-top:1rem; font-size:0.78rem; color:var(--text-muted); text-align:center;">
+            🔒 Secure checkout · 30-day returns
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;">
+      <span>© 2025 ShopWave. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products-details.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ShopWave</title>
+  <meta name="description" content="Sign in or create your ShopWave account to start shopping.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+<div id="toastContainer"></div>
+<button id="scrollTopBtn" title="Back to top">↑</button>
+
+<!-- ─── Navbar ──────────────────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button id="hamburger" aria-label="Open menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <a href="index.html" class="nav-logo">Shop<span>Wave</span></a>
+    <div class="nav-search">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div id="searchSuggestions"></div>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" class="nav-icon-btn" title="Toggle theme">☀️</button>
+      <a href="cart.html" class="nav-icon-btn" title="Cart">🛒<span class="cart-badge">0</span></a>
+      <div class="auth-dropdown-wrap">
+        <button id="authBtn">Sign In</button>
+        <div id="authDropdown">
+          <a class="auth-dropdown-item" href="index.html">🏠 Home</a>
+          <a class="auth-dropdown-item" href="cart.html">🛒 Cart</a>
+          <div class="auth-dropdown-divider"></div>
+          <a class="auth-dropdown-item" id="logoutBtn" href="#">🚪 Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="navOverlay"></div>
+<div id="mobileNav">
+  <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="shop.html" class="mobile-nav-link">🛍️ Shop All</a>
+  <a href="cart.html" class="mobile-nav-link">🛒 Cart</a>
+</div>
+
+<!-- ─── Login Page Content ───────────────────────────────────────────────────── -->
+<main class="login-page">
+  <div class="container">
+    <div class="login-wrapper">
+
+      <!-- Branding side (desktop only) -->
+      <div class="login-hero">
+        <div class="login-hero-inner">
+          <a href="index.html" class="login-brand">Shop<span>Wave</span></a>
+          <h2 class="login-hero-title">Shop smarter. Live better.</h2>
+          <p class="login-hero-sub">Access 200+ products across all categories with exclusive member-only deals and fast, free delivery on orders over $35.</p>
+          <ul class="login-perks">
+            <li>✅ Save items to your wishlist</li>
+            <li>✅ Track your orders</li>
+            <li>✅ Exclusive member deals</li>
+            <li>✅ Free shipping on $35+</li>
+          </ul>
+         <!-- <div class="demo-hint">
+            <strong>Demo Credentials</strong><br>
+            Email: <code>demo@shopwave.com</code><br>
+            Password: <code>demo1234</code>
+          </div>-->
+        </div>
+      </div>
+
+      <!-- Auth card -->
+      <div class="login-card-wrap">
+        <div class="login-card">
+
+          <!-- Tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+            <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <div id="signinForm" class="auth-form-section">
+            <h1 class="auth-form-title">Welcome back 👋</h1>
+            <p class="auth-form-sub">Sign in to your ShopWave account</p>
+
+            <div class="demo-hint mobile-only">
+              <strong>Demo:</strong> demo@shopwave.com / demo1234
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email address</label>
+              <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" autocomplete="email" value="demo@shopwave.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="loginPassword" class="form-input" placeholder="Your password" autocomplete="current-password" value="demo1234">
+                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)" aria-label="Show/hide password">👁</button>
+              </div>
+            </div>
+            <div class="form-remember">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberMe" checked> Remember me
+              </label>
+              <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+            <button class="btn btn-primary btn-block" id="signInBtn" onclick="handleSignIn()">Sign In</button>
+            <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('register')">Create one →</a></p>
+          </div>
+
+          <!-- Register Form -->
+          <div id="registerForm" class="auth-form-section" style="display:none;">
+            <h1 class="auth-form-title">Join ShopWave 🎉</h1>
+            <p class="auth-form-sub">Create your free account and start shopping</p>
+
+            <div class="form-group">
+              <label class="form-label" for="regName">Full name</label>
+              <input type="text" id="regName" class="form-input" placeholder="Jane Smith" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email address</label>
+              <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="regPassword" class="form-input" placeholder="At least 6 characters" autocomplete="new-password">
+                <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)" aria-label="Show/hide">👁</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPasswordConfirm">Confirm password</label>
+              <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Repeat your password" autocomplete="new-password">
+            </div>
+            <div class="form-terms">
+              <label class="remember-label">
+                <input type="checkbox" id="agreeTerms"> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-block" id="registerBtn" onclick="handleRegister()">Create Account</button>
+            <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('signin')">Sign in →</a></p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ─── Footer ───────────────────────────────────────────────────────────────── -->
+<footer class="footer" style="margin-top: 0;">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content: center;">
+      <span>© 2025 ShopWave · <a href="#" style="color:var(--accent);">Privacy</a> · <a href="#" style="color:var(--accent);">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products-details.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+<!-- Inline login page logic (no JS in HTML rule exception: only page-specific tiny functions) -->
+<script src="js/login.js"></script>
+</body>
+</html>

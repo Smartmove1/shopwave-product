@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopWave — Your Ultimate Online Store</title>
+  <meta name="description" content="Shop the best products across Electronics, Clothes, Shoes, Home Appliances, Toys, Accessories, Beauty and more.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+<!-- ─── Toast Container  -->
+<div id="toastContainer"></div>
+
+<!-- ─── Scroll to Top  -->
+<button id="scrollTopBtn" title="Back to top">↑</button>
+
+<!-- ─── Navbar  -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <!-- Hamburger -->
+    <button id="hamburger" aria-label="Open menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo">Shop<span>Wave</span></a>
+
+    <!-- Search -->
+    <div class="nav-search">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Search products, categories…" autocomplete="off">
+        <button class="search-btn" onclick="window.location.href='shop.html?search='+encodeURIComponent(document.getElementById('searchInput').value)">🔍</button>
+      </div>
+      <div id="searchSuggestions"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="window.location.href='shop.html'" title="Shop All">🛍️</button>
+      <button id="themeToggle" class="nav-icon-btn" title="Toggle theme">☀️</button>
+      <a href="cart.html" class="nav-icon-btn" title="Cart">
+        🛒<span class="cart-badge">0</span>
+      </a>
+      <div class="auth-dropdown-wrap">
+        <button id="authBtn">Sign In</button>
+        <div id="authDropdown">
+          <a class="auth-dropdown-item" href="index.html">🏠 Home</a>
+          <a class="auth-dropdown-item" href="shop.html">🛍️ Shop</a>
+          <a class="auth-dropdown-item" href="cart.html">🛒 Cart</a>
+          <div class="auth-dropdown-divider"></div>
+          <a class="auth-dropdown-item" id="logoutBtn" href="#">🚪 Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Mobile Nav  -->
+<div id="navOverlay"></div>
+<div id="mobileNav">
+  <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="shop.html" class="mobile-nav-link">🛍️ Shop All</a>
+  <a href="category.html?category=Electronics" class="mobile-nav-link">💻 Electronics</a>
+  <a href="category.html?category=Clothes" class="mobile-nav-link">👕 Clothes</a>
+  <a href="category.html?category=Shoes" class="mobile-nav-link">👟 Shoes</a>
+  <a href="category.html?category=Home+Appliances" class="mobile-nav-link">🏠 Home Appliances</a>
+  <a href="category.html?category=Toys" class="mobile-nav-link">🧸 Toys</a>
+  <a href="category.html?category=Accessories" class="mobile-nav-link">👜 Accessories</a>
+  <a href="category.html?category=Beauty" class="mobile-nav-link">💄 Beauty</a>
+  <a href="cart.html" class="mobile-nav-link">🛒 Cart</a>
+  <a href="login.html" class="mobile-nav-link">👤 Account</a>
+</div>
+
+<!-- ─── Info Strip  -->
+<div class="info-strip"> Free delivery on orders over $35 · 30-day returns · Secure checkout</div>
+
+<!-- ─── Main Content  -->
+<main>
+  <div class="container">
+
+    <!-- Hero Slider -->
+    <section class="hero section" style="padding-bottom: 0;">
+      <div id="heroSlider">
+        <!-- Rendered by app.js -->
+      </div>
+      <div id="heroDots" class="hero-controls"></div>
+      <button id="heroPrev" class="hero-arrow" aria-label="Previous slide">‹</button>
+      <button id="heroNext" class="hero-arrow" aria-label="Next slide">›</button>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <a href="shop.html" class="see-all-link">All Departments →</a>
+      </div>
+      <div id="categoryCards" class="category-cards-grid">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Featured Products Slider -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">✨ Featured Products</h2>
+        <a href="shop.html" class="see-all-link">See all →</a>
+      </div>
+      <div id="featuredProducts">
+        <!-- Rendered by app.js as slider -->
+      </div>
+    </section>
+
+    <!-- Top Sellers Slider -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">🔥 Top Sellers</h2>
+        <a href="shop.html?sort=rating" class="see-all-link">See all →</a>
+      </div>
+      <div id="topSellers">
+        <!-- Rendered by app.js as slider -->
+      </div>
+    </section>
+
+    <!-- Delivery Banner -->
+    <section class="section" style="padding-top: 0;">
+      <div class="delivery-banner">
+        <div class="delivery-banner-content">
+          <h2>ShopWave Delivers To You</h2>
+          <p>Worldwide shipping. We ship to over 100 countries and regions, right to your doorstep.</p>
+          <a href="shop.html" class="btn btn-primary">View More</a>
+        </div>
+        <div class="delivery-banner-img">
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300" alt="Fast delivery" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </section>
+
+    <!-- Last Viewed -->
+    <section class="section" id="lastViewedSection">
+      <div class="section-header">
+        <h2 class="section-title">👁 Recently Viewed</h2>
+        <a href="shop.html" class="see-all-link">See more →</a>
+      </div>
+      <div id="lastViewed">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="padding-top: 0;">
+      <div class="newsletter-section">
+        <h2>Subscribe to the News</h2>
+        <p>Be aware of all discounts and bargains! Don't miss your benefits 🎁</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" placeholder="Your email address" required autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ─── Footer  -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">ShopWave</div>
+        <p class="footer-desc">Your ultimate destination for online shopping. Quality products, fast delivery, and unbeatable prices.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Get to Know Us</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Careers</a>
+          <a href="#" class="footer-link">Blog</a>
+          <a href="#" class="footer-link">About ShopWave</a>
+          <a href="#" class="footer-link">Investor Relations</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Make Money With Us</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Sell products</a>
+          <a href="#" class="footer-link">Become an Affiliate</a>
+          <a href="#" class="footer-link">Advertise Your Products</a>
+          <a href="#" class="footer-link">Publish with Us</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Let Us Help You</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Your Account</a>
+          <a href="#" class="footer-link">Your Orders</a>
+          <a href="#" class="footer-link">Shipping Rates</a>
+          <a href="#" class="footer-link">Returns & Replacements</a>
+          <a href="#" class="footer-link">Help</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ShopWave. All rights reserved.</span>
+      <div class="footer-badges">
+        <span class="footer-badge">🔒 Secure</span>
+        <span class="footer-badge">💳 All Cards</span>
+        <span class="footer-badge">🚚 Fast Ship</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Scripts (ORDER MATTERS)  -->
+<script src="js/products-details.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
